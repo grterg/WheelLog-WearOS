@@ -1,0 +1,5 @@
+// Modified for WheelLog Wear OS Mod, 2026-12-22. See CHANGELOG.md.
+pluginManagement { repositories { mavenCentral(); google(); gradlePluginPortal() } }
+include ':wearos'
+include ':app'
+include ':shared'
