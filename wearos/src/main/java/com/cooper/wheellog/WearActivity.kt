@@ -1,3 +1,4 @@
+// Modified for WheelLog Wear OS Mod, 2026-12-25. See CHANGELOG.md.
 package com.cooper.wheellog
 
 import android.os.Bundle
@@ -101,9 +102,11 @@ class WearActivity : FragmentActivity(),
                     value = map.getDouble(Constants.wearOsSpeedData)
                     max = map.getDouble(Constants.wearOsMaxSpeedData, max)
                 }
-                voltage.apply {
-                    value = map.getDouble(Constants.wearOsVoltageData)
-                }
+                updateVoltage(
+                    map.getDouble(Constants.wearOsVoltageData),
+                    map.getDouble(Constants.wearOsVoltageLowData, 0.0),
+                    map.getDouble(Constants.wearOsVoltageHighData, 0.0)
+                )
                 current.apply {
                     value = map.getDouble(Constants.wearOsCurrentData)
                     max = map.getDouble(Constants.wearOsMaxCurrentData, max)

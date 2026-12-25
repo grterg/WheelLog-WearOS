@@ -1,4 +1,4 @@
-// Modified for WheelLog Wear OS Mod, 2026-12-22. See CHANGELOG.md.
+// Modified for WheelLog Wear OS Mod, 2026-12-25. See CHANGELOG.md.
 package com.cooper.wheellog.views
 
 import android.annotation.SuppressLint
@@ -38,7 +38,7 @@ class MainView(context: Context, attrs: AttributeSet?, var wd: WearData) : View(
                     value = 5.2
                     max = 100.1
                 }
-                voltage.value = 99.1
+                updateVoltage(82.5, 66.0, 84.0)
                 power.value = 620.0
             }
         }
@@ -188,10 +188,9 @@ class MainView(context: Context, attrs: AttributeSet?, var wd: WearData) : View(
         val powerColor = if (watts <= -0.5) Color.rgb(255, 164, 52) else Color.CYAN
         val haveVoltage = volts.isFinite() && volts > 0.0
         val havePower = haveVoltage && watts.isFinite()
-        if (haveVoltage) {
-            val fraction = ((volts - 78.0) / (100.8 - 78.0)).coerceIn(0.0, 1.0)
+        wd.voltageFraction?.let { fraction ->
             innerArcPaint.color = voltageColor
-            canvas.drawArc(innerArcRect, 144f, 90f * fraction.toFloat(), false, innerArcPaint)
+            canvas.drawArc(innerArcRect, 144f, 90f * fraction, false, innerArcPaint)
         }
         if (havePower) {
             // Keep a stable range for the screen session, including regenerative braking.
@@ -233,12 +232,12 @@ class MainView(context: Context, attrs: AttributeSet?, var wd: WearData) : View(
 
         //####################################################
         // Voltage and signed power use the existing Wear OS telemetry.
-        val voltageText = if (haveVoltage) String.format(Locale.US, "%.1f V", volts) else "— V"
+        val voltageText = if (haveVoltage) String.format(Locale.US, "%.1f", volts) else "—"
         val powerText = if (havePower) {
-            String.format(Locale.US, "%.0f W", if (abs(watts) < 0.5) 0.0 else watts)
-        } else "— W"
-        drawMetric(canvas, voltageTextRect, voltageText, voltageColor)
-        drawMetric(canvas, powerTextRect, powerText, powerColor)
+            String.format(Locale.US, "%.0f", if (abs(watts) < 0.5) 0.0 else watts)
+        } else "—"
+        drawMetric(canvas, voltageTextRect, voltageText, "V", voltageColor)
+        drawMetric(canvas, powerTextRect, powerText, "W", powerColor)
         textPaint.textSize = innerArcTextSize
 
         // PWM
@@ -261,13 +260,26 @@ class MainView(context: Context, attrs: AttributeSet?, var wd: WearData) : View(
         )
     }
 
-    private fun drawMetric(canvas: Canvas, box: RectF, label: String, color: Int) {
+    private fun drawMetric(canvas: Canvas, box: RectF, number: String, unit: String, color: Int) {
+        // Keep the figures tall as power crosses 1,000 W or changes sign.
+        val numberSize = innerArcTextSize * 1.60f
+        val unitSize = innerArcTextSize * 1.17f
+        val gap = innerArcTextSize * 0.14f
+        val baseline = box.centerY() + innerArcTextSize * 0.20f
         metricPaint.color = color
-        metricPaint.textSize = innerArcTextSize * 1.17f
-        val available = box.width() * 0.94f
-        val measured = metricPaint.measureText(label)
-        if (measured > available) metricPaint.textSize *= available / measured
-        canvas.drawText(label, box.centerX(), box.centerY(), metricPaint)
+        metricPaint.textScaleX = 1f
+        metricPaint.textSize = numberSize
+        val numberWidth = metricPaint.measureText(number)
+        metricPaint.textSize = unitSize
+        val unitWidth = metricPaint.measureText(unit)
+        val unscaled = numberWidth + gap + unitWidth
+        val scale = min(1f, box.width() * 0.94f / unscaled)
+        val left = box.centerX() - unscaled * scale / 2f
+        metricPaint.textScaleX = scale
+        metricPaint.textSize = numberSize
+        canvas.drawText(number, left + numberWidth * scale / 2f, baseline, metricPaint)
+        metricPaint.textSize = unitSize
+        canvas.drawText(unit, left + (numberWidth + gap + unitWidth / 2f) * scale, baseline, metricPaint)
     }
 
     private fun calculateFontSize(textBounds: Rect, textContainer: RectF, text: String, textPaint: Paint): Float {

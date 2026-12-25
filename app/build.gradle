@@ -1,4 +1,4 @@
-// Modified for WheelLog Wear OS Mod, 2026-12-22. See CHANGELOG.md.
+// Modified for WheelLog Wear OS Mod, 2026-12-25. See CHANGELOG.md.
 plugins {
     id 'com.android.application'
     id 'kotlin-android'
@@ -18,8 +18,8 @@ android {
         applicationId "com.cooper.wheellog.ride"
         minSdk 21
         targetSdk 35
-        versionCode 130
-        versionName "3.2.9"
+        versionCode 131
+        versionName "3.2.9-mod.2"
         buildConfigField 'String', 'BUILD_TIME', "\"" + new Date().format('HH:mm dd.MM.yyyy') + "\""
         buildConfigField 'String', 'BUILD_DATE', "\"" + new Date().format('dd.MM.yyyy') + "\""
         vectorDrawables.useSupportLibrary = true

@@ -4,7 +4,7 @@
 
 Download the two APK files and `SHA256SUMS.txt` from the [same release](https://github.com/grterg/WheelLog-WearOS/releases/latest). Compare the digests using `Get-FileHash *.apk -Algorithm SHA256` in PowerShell or `sha256sum -c SHA256SUMS.txt` on Linux.
 
-The signing certificate SHA-256 fingerprint for the first release is
+The signing certificate SHA-256 fingerprint for both releases is
 
 ```text
 B47D54F3C2D021C5D05DAFDEE1B7DB82FD717B657B35F23B90449C97356BDB3D
@@ -33,6 +33,8 @@ adb disconnect WATCH_IP:CONNECTION_PORT
 Enter the pairing code at the prompt. The connection port appears on the main wireless debugging screen and usually differs from the pairing port. Disable debugging after installation. No debugging connection is needed while riding.
 
 ## Build a matching pair
+
+Run the voltage scale unit tests with `./gradlew :wearos:testReleaseUnitTest`. They run on the build computer without a watch.
 
 Use JDK 21, Android SDK Platform 35, Build Tools 35.0.0 and the included Gradle 8.13 wrapper. Set `ANDROID_HOME` and `JAVA_HOME` for your environment. The initial build downloads dependencies from Google, Maven Central, the Gradle plugin portal and JitPack.
 

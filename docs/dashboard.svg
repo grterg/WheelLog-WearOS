@@ -10,12 +10,12 @@
 <circle r="165" stroke="#ff592c" stroke-width="40" stroke-dasharray="395.84 1200"/>
 <g stroke-width="16">
 <circle r="127" stroke="#212c35" stroke-dasharray="199.49 159.59 199.49 300"/>
-<circle r="127" stroke="#28e67e" stroke-dasharray="141.75 900"/>
+<circle r="127" stroke="#28e67e" stroke-dasharray="138.53 900"/>
 <circle r="127" stroke="#00ffff" stroke-dasharray="127.67 900" transform="rotate(194.4)"/>
 </g></g>
 <text y="-88" font-size="24" fill="#07d8c6">12:34</text>
 <text y="36" font-size="126" font-weight="700" fill="#ffff00">24</text>
-<g font-size="23" font-weight="bold"><text x="-46" y="77" fill="#28e67e">94.2 V</text><text x="46" y="77" fill="#00ffff">640 W</text></g>
+<g font-size="31" font-weight="bold"><text x="-47" y="81" fill="#28e67e">94.2<tspan font-size="22"> V</tspan></text><text x="47" y="81" fill="#00ffff">640<tspan font-size="22"> W</tspan></text></g>
 <text y="142" font-size="60" fill="#07d8c6">43</text><text y="167" font-size="17" letter-spacing="2" fill="#07d8c6">PWM</text>
 </g>
 <g transform="translate(475 0)">
@@ -24,7 +24,7 @@
 <text y="194" font-size="26" fill="#bacad6">Electric unicycle dashboard</text>
 <path d="M0 228H478" stroke="#2a3c48" stroke-width="2"/>
 <g font-size="24">
-<circle cx="10" cy="269" r="8" fill="#28e67e"/><text x="34" y="277" fill="#f3f8fc">Voltage</text><text x="225" y="277" fill="#28e67e">78–100.8 V</text>
+<circle cx="10" cy="269" r="8" fill="#28e67e"/><text x="34" y="277" fill="#f3f8fc">Voltage</text><text x="225" y="277" fill="#28e67e">Wheel profile</text>
 <circle cx="10" cy="314" r="8" fill="#00ffff"/><text x="34" y="322" fill="#f3f8fc">Power</text><text x="225" y="322" fill="#00ffff">Auto scale</text>
 </g>
 <text y="377" font-size="17" fill="#91a5b4">Illustration with simulated values</text>

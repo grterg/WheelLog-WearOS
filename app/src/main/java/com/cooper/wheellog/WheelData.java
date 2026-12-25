@@ -1,3 +1,4 @@
+// Modified for WheelLog Wear OS Mod, 2026-12-25. See CHANGELOG.md.
 package com.cooper.wheellog;
 
 import android.bluetooth.BluetoothGattCharacteristic;
@@ -640,7 +641,7 @@ public class WheelData {
         mModeStr = value;
     }
 
-    double getMaxVoltageForWheel() {
+    public double getMaxVoltageForWheel() {
         BaseAdapter adapter = getAdapter();
         if (adapter == null) {
             return 0;
@@ -648,7 +649,7 @@ public class WheelData {
         return Constants.MAX_CELL_VOLTAGE * adapter.getCellsForWheel();
     }
 
-    double getVoltageTiltbackForWheel() {
+    public double getVoltageTiltbackForWheel() {
         BaseAdapter adapter = getAdapter();
         if (adapter == null) {
             return 0;

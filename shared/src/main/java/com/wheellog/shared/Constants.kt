@@ -1,3 +1,4 @@
+// Modified for WheelLog Wear OS Mod, 2026-12-25. See CHANGELOG.md.
 package com.wheellog.shared
 
 class Constants {
@@ -20,6 +21,8 @@ class Constants {
         const val wearOsSpeedData = "speed"
         const val wearOsMaxSpeedData = "max_speed"
         const val wearOsVoltageData = "voltage"
+        const val wearOsVoltageLowData = "voltage_low_v"
+        const val wearOsVoltageHighData = "voltage_high_v"
         const val wearOsCurrentData = "current"
         const val wearOsMaxCurrentData = "max_current"
         const val wearOsPowerData = "power"

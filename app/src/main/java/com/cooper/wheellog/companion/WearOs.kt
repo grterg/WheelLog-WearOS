@@ -1,3 +1,4 @@
+// Modified for WheelLog Wear OS Mod, 2026-12-25. See CHANGELOG.md.
 package com.cooper.wheellog.companion
 
 import android.content.Context
@@ -8,6 +9,7 @@ import com.cooper.wheellog.AppConfig
 import com.cooper.wheellog.R
 import com.cooper.wheellog.WheelData
 import com.cooper.wheellog.utils.Alarms
+import com.cooper.wheellog.utils.Constants.MAX_CELL_VOLTAGE
 import com.cooper.wheellog.utils.SomeUtil
 import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.MessageEvent
@@ -40,6 +42,13 @@ class WearOs(var context: Context): MessageClient.OnMessageReceivedListener, Sha
             putDouble(Constants.wearOsSpeedData, wd.speedDouble)
             putDouble(Constants.wearOsMaxSpeedData, wd.topSpeed.toDouble())
             putDouble(Constants.wearOsVoltageData, wd.voltageDouble)
+            // Use the same pack limits as WheelLog, including changes after BMS detection.
+            // BaseAdapter reports one placeholder cell before a wheel is identified.
+            val high = wd.maxVoltageForWheel
+            if (high > MAX_CELL_VOLTAGE) {
+                putDouble(Constants.wearOsVoltageLowData, wd.voltageTiltbackForWheel)
+                putDouble(Constants.wearOsVoltageHighData, high)
+            }
             putDouble(Constants.wearOsCurrentData, wd.currentDouble)
             putDouble(Constants.wearOsMaxCurrentData, wd.maxCurrentDouble)
             putDouble(Constants.wearOsMaxCurrentData, wd.maxPhaseCurrentDouble)

@@ -1,4 +1,4 @@
-// Modified for WheelLog Wear OS Mod, 2026-12-22. See CHANGELOG.md.
+// Modified for WheelLog Wear OS Mod, 2026-12-25. See CHANGELOG.md.
 plugins {
     id 'com.android.application'
     id 'kotlin-android'
@@ -11,8 +11,8 @@ android {
         applicationId "com.cooper.wheellog.ride"
         minSdkVersion 24
         targetSdk 35
-        versionCode 103
-        versionName "1.0.11"
+        versionCode 105
+        versionName "1.0.13"
         multiDexEnabled true
     }
 

@@ -6,9 +6,11 @@ See your electric unicycle’s **battery voltage and signed power** alongside sp
 
 ![WheelLog Wear OS dashboard illustration with synthetic speed, voltage, power and PWM readings](docs/dashboard.svg)
 
-An independent modification of [WheelLog Android 3.2.9](https://github.com/Wheellog/Wheellog.Android/tree/3.2.9). The dashboard has been tested with a Samsung Galaxy Watch4 Classic and a Begode EUC at low load. Other combinations have not been verified here.
+An independent modification of [WheelLog Android 3.2.9](https://github.com/Wheellog/Wheellog.Android/tree/3.2.9). The first release was tested with a Samsung Galaxy Watch4 Classic and a Begode EUC at low load. The automatic voltage scale has been tested in software only.
 
 ## Install the matching pair
+
+**Upgrading for automatic voltage scaling?** Update both the phone and watch from the same release. The phone sends the voltage limits and the watch uses them to draw the green arc. No manual range entry on the watch is needed.
 
 | Device | Download |
 | --- | --- |
@@ -26,10 +28,12 @@ For wireless watch installation, see the [ADB guide](BUILD.md#install-the-watch-
 
 | Position | Meaning |
 | --- | --- |
-| Left, green | Battery voltage. The arc fills linearly from 78 to 100.8 V. The number still shows the measured voltage outside that range. |
+| Left, green | Battery voltage. The arc follows the connected wheel’s voltage range from WheelLog. The large number shows the measured voltage even outside the range. |
 | Right, cyan or orange | Power in watts. The arc shows magnitude. Negative readings are orange and keep the minus sign. The scale starts at 1,000 W and grows in 500 W steps as higher peaks arrive. |
 
-The voltage range is fixed for this build. The power scale resets when the view is recreated. Neither arc sets a controller limit. **The last reading can remain on screen after a disconnect.** Check the update time and keep your wheel’s alarms enabled.
+WheelLog uses the series cell count for the active wheel, as detected or configured on the phone. The lower limit is the per-cell tilt-back setting (default 3.30 V) multiplied by this count. The upper limit is 4.20 V per cell. For example, a 20S pack with the default setting gives 66–84 V and a 24S pack gives 79.2–100.8 V. The arc updates with each reading. If the range is missing or invalid, including with an older phone app, the watch leaves the arc unfilled and still shows the voltage. Check the wheel profile on the phone if the range looks wrong.
+
+The power scale resets when the view is recreated. Neither arc sets a controller limit. **The last reading can remain on screen after a disconnect.** Check the update time and keep your wheel’s alarms enabled.
 
 A single tap sends the original horn command, and a double tap toggles the light on supported wheels. Scroll for additional pages configured on the phone.
 
